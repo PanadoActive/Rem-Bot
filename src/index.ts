@@ -23,7 +23,7 @@ const app = new App({
     export default { fetch: receiver.fetch };
 
 // This will match any message that contains Gugugaga or gugugaga
-app.message('Gugugaga|gugugaga', async ({ message, say }) => {
+app.message('Gugugaga', async ({ message, say }) => {
   // Handle only newly posted messages here
   if (
     message.subtype === undefined ||
@@ -36,7 +36,7 @@ app.message('Gugugaga|gugugaga', async ({ message, say }) => {
 });
 
 // This will match any message that contains rem-sama or Rem-sama
-app.message('Rem-sama|rem-sama', async ({ message, say }) => {
+app.message('Rem-sama', async ({ message, say }) => {
   // Handle only newly posted messages here
   if (
     message.subtype === undefined ||
