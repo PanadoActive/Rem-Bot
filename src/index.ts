@@ -16,7 +16,7 @@ const app = new App({
     app.event("member_joined_channel", async ({ event, say, logger }) => {
     logger.info("Someone joined event received! 🫪");
         if (event.channel === process.env.CHANNEL_ID) {
-            await say(`Welcome to the channel! 😘😘 Rem-sama is here ready to served you anytime, <@${event.user}>! Try out /rem help to see what I can do for you! 🫶 Arigatou gozaimasu~ ❤️`);
+            await say(`Welcome to the channel! 😘😘 Rem-sama is here ready to served you anytime, <@${event.user}>! Try out /remhelp to see what I can do for you! 🫶 Arigatou gozaimasu~ ❤️`);
         }
     })
 
@@ -93,6 +93,11 @@ app.command('/rem', async ({ command, ack, respond }) => {
       response_type: 'in_channel',
       text: `Wait! STOP IT! 🫣 <@${command.user_id}> is embarrassing me~ 🫶`,
     });  
+    else if (text === 'I love you')
+        await respond({
+      response_type: 'in_channel',
+      text: `<@${command.user_id}> , Aishiteru~ ❤️😘`,
+    });  
     else {
         await respond({
       response_type: 'in_channel',
@@ -106,7 +111,7 @@ app.command('/remhelp', async ({ command, ack, respond }) => {
   // Acknowledge command request
     await ack();
         if (command.text === '') {
-            await respond('Hi~ 😘😘, how may I assist you today? Try /rem ping, /rem punch, /rem hug, /rem kiss, /rem kabedon, /remchristmas to play with rem-sama! 🫶');
+            await respond('Hi~ 😘😘, how may I assist you today? Try /rem ping, /rem punch, /rem hug, /rem kiss, /rem kabedon, /remchristmas, /rem I love you to play with rem-sama! 🫶');
         } else {
             await respond('Error 💀 Just type /remhelp with nothing after it');
         }
