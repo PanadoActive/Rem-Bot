@@ -13,6 +13,7 @@ There are various types of commands u can used:
 - /rem kiss
 - /rem kabedon
 - /rem hug
+- /rem I love you
 
 Not only that, try out some keywords:
 - Gugugaga
