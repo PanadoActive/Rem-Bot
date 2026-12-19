@@ -52,7 +52,7 @@ app.message(/^(sup|hello|hi|Sup|Hello|Hi|Whatsup|whatsup).*/, async ({ context, 
   // RegExp matches are inside of context.matches
   const greeting = context.matches[0];
 
-  await say(`${greeting}, how are you?`);
+  await say(`${greeting}, how are you, pookie bear 😘?`);
 });
 
 // The echo command simply echoes on command
