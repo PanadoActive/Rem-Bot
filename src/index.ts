@@ -24,10 +24,10 @@ const app = new App({
 
 // This will match any message that contains Gugugaga or gugugaga
 app.message('Gugugaga', async ({ message, say }) => {
+  if ("bot_id" in message) return;
   // Handle only newly posted messages here
   if (
     message.subtype === undefined ||
-    message.subtype === 'bot_message' ||
     message.subtype === 'file_share' ||
     message.subtype === 'thread_broadcast'
   ) {
@@ -37,10 +37,10 @@ app.message('Gugugaga', async ({ message, say }) => {
 
 // This will match any message that contains rem-sama or Rem-sama
 app.message('Rem-sama', async ({ message, say }) => {
+  if ("bot_id" in message) return;
   // Handle only newly posted messages here
   if (
     message.subtype === undefined ||
-    message.subtype === 'bot_message' ||
     message.subtype === 'file_share' ||
     message.subtype === 'thread_broadcast'
   ) {
@@ -48,11 +48,12 @@ app.message('Rem-sama', async ({ message, say }) => {
   }
 });
 
-app.message(/^(sup|hello|hi|Sup|Hello|Hi|Whatsup|whatsup).*/, async ({ context, say }) => {
+app.message(/^(sup|hello|hi|Sup|Hello|Hi|Whatsup|whatsup).*/, async ({ context, say, message }) => {
   // RegExp matches are inside of context.matches
   const greeting = context.matches[0];
+  if ("bot_id" in message) return;
 
-  await say(`${greeting}, how are you, pookie bear 😘?`);
+  await say(`${context.matches[1]}, how are you, pookie bear 😘?`);
 });
 
 // The echo command simply echoes on command
