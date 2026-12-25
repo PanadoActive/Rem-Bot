@@ -48,9 +48,8 @@ app.message('Rem-sama', async ({ message, say }) => {
   }
 });
 
-app.message(/^(sup|hello|hi|Sup|Hello|Hi|Whatsup|whatsup).*/, async ({ context, say, message }) => {
+app.message(/^(sup|hello|hi|whatsup)[!.? ]*$/i, async ({ context, say, message }) => {
   // RegExp matches are inside of context.matches
-  const greeting = context.matches[0];
   if ("bot_id" in message) return;
 
   await say(`${context.matches[1]}, how are you, pookie bear 😘?`);
@@ -89,12 +88,12 @@ app.command('/rem', async ({ command, ack, respond }) => {
       response_type: 'in_channel',
       text: `Ayo!!!!! 🫪🫪🫪, CHILL OUT BR0! <@${command.user_id}> behave yourself! I might be a fan-service bot but there is boundaries! SO RESPECT IT MORON!`,
     }); 
-    else if (text === 'Kabedon')
+    else if (text === 'kabedon')
         await respond({
       response_type: 'in_channel',
       text: `Wait! STOP IT! 🫣 <@${command.user_id}> is embarrassing me~ 🫶`,
     });  
-    else if (text === 'I love you')
+    else if (text === 'i love you')
         await respond({
       response_type: 'in_channel',
       text: `<@${command.user_id}> , Aishiteru~ ❤️😘`,
@@ -112,7 +111,7 @@ app.command('/remhelp', async ({ command, ack, respond }) => {
   // Acknowledge command request
     await ack();
         if (command.text === '') {
-            await respond('Hi~ 😘😘, how may I assist you today? Try /rem ping, /rem punch, /rem hug, /rem kiss, /rem kabedon, /remchristmas, /rem I love you to play with rem-sama! 🫶');
+            await respond('Hi~ 😘😘, how may I assist you today? Try /rem ping, /rem punch, /rem hug, /rem kiss, /rem kabedon, /remchristmas, /rem i love you to play with rem-sama! 🫶');
         } else {
             await respond('Error 💀 Just type /remhelp with nothing after it');
         }
